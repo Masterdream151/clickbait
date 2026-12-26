@@ -23,7 +23,7 @@ Your farthest run and biggest army are saved in your own browser.
 - `lib/` holds the libraries (React, htm, Tailwind CSS) and fonts it uses, with their licenses, so it loads nothing from other sites.
 - `images/` has the icon and preview picture.
 
-There is no build step. To run it on your own computer, download the repo and open `index.html`.
+There is no build step, and GitHub Pages serves the files as they are. To run it on your own computer, download the repo and open `index.html`.
 
 ## Tuning
 
