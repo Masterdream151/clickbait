@@ -2,20 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Turncoat</title>
+<title>Clickbait</title>
 <meta name="description" content="Pick the right gate, shoot the reds and grow your army. Pick wrong and your own troops turn on you.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Turncoat">
+<meta property="og:title" content="Clickbait: the game you always wanted to play">
 <meta property="og:description" content="Pick the right gate, shoot the reds and grow your army. Pick wrong and your own troops turn on you.">
-<meta property="og:url" content="https://masterdream151.github.io/turncoat/">
-<meta property="og:image" content="https://masterdream151.github.io/turncoat/images/preview.png">
+<meta property="og:url" content="https://masterdream151.github.io/clickbait/">
+<meta property="og:image" content="https://masterdream151.github.io/clickbait/images/thumbnail.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A crowd of blue stick figures running at two math gates, with the words The game you always wanted to play">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#10275c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Turncoat">
+<meta name="apple-mobile-web-app-title" content="Clickbait">
 <link rel="icon" href="images/icon.png">
 <link rel="apple-touch-icon" href="images/icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -42,7 +43,7 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
 </style>
 </head>
 <body>
-<div id="root"><div class="boot"><div class="logo" style="font-size:56px">Turncoat</div><div>Rounding up the crowd…</div></div></div>
+<div id="root"><div class="boot"><div class="logo" style="font-size:56px">Clickbait</div><div>Rounding up the crowd…</div></div></div>
 
 <script src="lib/react.production.min.js"></script>
 <script src="lib/react-dom.production.min.js"></script>
@@ -493,6 +494,7 @@ const Snd=(()=>{
 
 /* ───────────────────────── React component ───────────────────────── */
 const html=htm.bind(React.createElement),{useRef,useState,useEffect,useCallback}=React;
+/* saves keep their original key so nobody loses a record */
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('turncoat.'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('turncoat.'+k,JSON.stringify(v))}catch(e){}}};
 
 function CrowdRunner(){
@@ -509,7 +511,7 @@ function CrowdRunner(){
     buildSprites(); const c=cv.current,g=c.getContext('2d',{alpha:false}); let w=0,h=0,q=Math.min(2,devicePixelRatio||1),raf,last=performance.now(),hudT=0,slow=0,shown='';
     const size=()=>{const r=stage.current.getBoundingClientRect();w=Math.max(1,r.width);h=Math.max(1,r.height);c.width=Math.round(w*q);c.height=Math.round(h*q)};
     const ro=new ResizeObserver(size);ro.observe(stage.current);size();
-    window.TURNCOAT.game=G; (G.S=createRun(450)).tier=4; document.fonts?.load('30px "Lilita One"').catch(()=>{});
+    window.CLICKBAIT.game=G; (G.S=createRun(450)).tier=4; document.fonts?.load('30px "Lilita One"').catch(()=>{});
     const frame=now=>{
       raf=requestAnimationFrame(frame); const real=(now-last)/1000;last=now; let dt=Math.min(.05,real),S=G.S;
       if(real<.2){slow=slow*.97+real*.03;if(slow>.024&&q>1){q=Math.max(1,q-.5);slow=.016;size()}}     // drop resolution before dropping frames
@@ -572,7 +574,7 @@ function CrowdRunner(){
       <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="#fff"/>${mute?html`<path d="M16 9.5l5 5M21 9.5l-5 5" stroke="#ff6a74"/>`:html`<path d="M15.5 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/>`}</svg></button>
 
     ${screen==='title'&&html`<div className="absolute inset-0 z-10 flex flex-col items-center justify-between text-center px-4 pt-16 pb-8 pointer-events-none">
-      <div><h1 className="logo m-0 text-[clamp(56px,17vw,104px)]">Turncoat</h1>
+      <div><h1 className="logo m-0 text-[clamp(56px,17vw,104px)]">Clickbait</h1>
         <p className="mt-4 mx-auto inline-block bg-navy rounded-xl px-4 py-2 text-base leading-snug font-black">Pick the right gate. Pick wrong and your own army turns on you.</p></div>
       <div className="flex flex-col items-center gap-4">
         <button id="play" type="button" className=${big+' throb text-5xl! px-14!'} onClick=${begin}>PLAY</button>
@@ -589,7 +591,7 @@ function CrowdRunner(){
       </div></div>`}
   </div>`;
 }
-window.TURNCOAT={createRun,step,autopilot,applyGate,makePair,THEMES};
+window.CLICKBAIT={createRun,step,autopilot,applyGate,makePair,THEMES};
 ReactDOM.createRoot(document.getElementById('root')).render(html`<${CrowdRunner}/>`);
 }
 </script>

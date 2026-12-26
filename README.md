@@ -1,10 +1,10 @@
-# Turncoat
+# Clickbait
 
-An endless crowd runner you play in the browser. Start with five little blue stick figures, pick the gate that leaves you with more, and shoot the reds so they join you. Pick wrong and part of your own army turns red and charges.
+**The game you always wanted to play.** An endless crowd runner you play in the browser. Start with five little blue stick figures, pick the gate that leaves you with more, and shoot the reds so they join you. Pick wrong and part of your own army turns red and charges.
 
-**[Play it here](https://masterdream151.github.io/turncoat/)**. It works on phones and computers, with nothing to install and no account.
+**[Play it here](https://masterdream151.github.io/clickbait/)**. It works on phones and computers, with nothing to install and no account.
 
-![Turncoat gameplay](images/preview.png)
+![Clickbait gameplay](images/gameplay.png)
 
 ## How to play
 
